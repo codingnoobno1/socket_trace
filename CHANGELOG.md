@@ -1,3 +1,11 @@
+## 2.0.0
+
+- 🚀 **Interactive CLI Mode**: New `--interactive` (or `-i`) flag to start a live tracing session.
+- 📡 **Built-in Echo Client**: Automatically connects to `wss://echo.websocket.org` for instant testing.
+- 📊 **Real-time Event Table**: Displays a formatted ASCII table of the last 10 socket events (Time, Direction, Type, Size).
+- ⌨️ **Interactive Input**: Send messages directly from the terminal and see responses tracked in real-time.
+- 📖 **Improved Documentation**: Updated guides and examples for the new interactive features.
+
 ## 1.0.0
 
 Initial release of socket_trace!

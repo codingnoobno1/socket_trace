@@ -12,7 +12,8 @@ WebSocket and gRPC tracing library with automatic packet capture, timeline integ
 1.  **Automatic Interception**: One-line setup to capture all traffic.
 2.  **Live Web Dashboard**: A modern, real-time UI running in your browser.
 3.  **In-App Debugger**: A Flutter widget to inspect traffic inside your app.
-4.  **CLI Tool**: A standalone server to collect traces from multiple devices.
+4.  **Interactive CLI**: A new interactive terminal client with a live event table view.
+5.  **CLI Tool**: A standalone server to collect traces from multiple devices.
 
 ---
 
@@ -23,7 +24,7 @@ Add `socket_trace` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  socket_trace: ^1.0.0
+  socket_trace: ^2.0.0
 ```
 
 ### 2. Enable & Start Server
@@ -93,7 +94,20 @@ class _NetworkInspectorState extends State<NetworkInspector> {
 }
 ```
 
-### 3. CLI Facility (Team Debugging)
+### 3. Interactive CLI (New in 2.0.0)
+The interactive mode allows you to trace a live WebSocket connection directly in your terminal with a real-time event table.
+
+**Run the interactive client:**
+```bash
+dart run socket_trace --interactive
+```
+
+**Features:**
+- ✨ Automatically connects to an echo server for testing.
+- 📊 **Real-time Table**: See a formatted ASCII table of the last 10 messages (Time, Direction, Type, Size).
+- ⌨️ **Live Input**: Type messages and see them echoed back instantly.
+
+### 4. CLI Facility (Team Debugging)
 The standalone CLI tool allows you to run a central server that multiple developers or devices can stream to.
 
 **Run the CLI server:**
@@ -114,7 +128,7 @@ await SocketTrace.enable(
 );
 ```
 
-### 4. gRPC Facility
+### 5. gRPC Facility
 Trace gRPC calls with ease using the provided interceptor. It automatically calculates packet sizes and captures method paths.
 
 ```dart

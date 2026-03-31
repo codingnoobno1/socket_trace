@@ -90,28 +90,13 @@ class SocketTrace {
   
   /// Intercept WebSocket.connect() to automatically wrap with ProfileableWebSocket
   static void _interceptWebSocket() {
-    // Note: In Dart, we can't directly override static methods
-    // So we provide a helper that users should use instead
-    // This is documented in the README
-    
-    print('✓ WebSocket interception active');
-    print('  Use: SocketTrace.connect() instead of WebSocket.connect()');
-    print('  Or use: WebSocketProfiler.connect()');
+    // Note: True global interception of WebSocket.connect() is not directly
+    // supported by IOOverrides in all Dart versions. 
+    // Users are encouraged to use SocketTrace.connect() instead.
+    print('✓ SocketTrace enabled. Use SocketTrace.connect() for tracing.');
   }
-  
+
   /// Traced WebSocket connection (drop-in replacement for WebSocket.connect)
-  /// 
-  /// This is a drop-in replacement for WebSocket.connect() that automatically
-  /// traces all traffic.
-  /// 
-  /// Example:
-  /// ```dart
-  /// // Instead of:
-  /// // final socket = await WebSocket.connect('ws://example.com');
-  /// 
-  /// // Use:
-  /// final socket = await SocketTrace.connect('ws://example.com');
-  /// ```
   static Future<ProfileableWebSocket> connect(
     String url, {
     Iterable<String>? protocols,
@@ -145,11 +130,7 @@ class SocketTrace {
   }
   
   /// Get statistics about all traced connections
-  /// 
-  /// Returns a summary of all WebSocket traffic captured since enable() was called.
   static Map<String, dynamic> getStatistics() {
-    // This would aggregate stats from all ProfileableWebSocket instances
-    // For now, return basic info
     return {
       'enabled': _enabled,
       'debugServerEnabled': _debugServerEnabled,

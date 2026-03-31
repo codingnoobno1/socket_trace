@@ -3,7 +3,7 @@
 WebSocket and gRPC tracing library with automatic packet capture, timeline integration, and live debugging UI. Like Chrome DevTools for Flutter!
 
 [![pub package](https://img.shields.io/pub/v/socket_trace.svg)](https://pub.dev/packages/socket_trace)
-[![license](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](https://github.com/yourusername/socket_trace/blob/main/LICENSE)
+[![license](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](https://github.com/codingnoobno1/socket_trace/blob/main/LICENSE)
 
 ## 🌟 Key Facilities
 

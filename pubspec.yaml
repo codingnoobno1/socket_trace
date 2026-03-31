@@ -1,9 +1,9 @@
 name: socket_trace
 description: WebSocket and gRPC tracing library with automatic packet capture, timeline integration, and live debugging UI. Like Chrome DevTools for Flutter!
 version: 2.0.0
-homepage: https://github.com/yourusername/socket_trace
-repository: https://github.com/yourusername/socket_trace
-issue_tracker: https://github.com/yourusername/socket_trace/issues
+homepage: https://github.com/codingnoobno1/socket_trace
+repository: https://github.com/codingnoobno1/socket_trace
+issue_tracker: https://github.com/codingnoobno1/socket_trace/issues
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
